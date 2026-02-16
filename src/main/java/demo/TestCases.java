@@ -15,6 +15,7 @@ import org.openqa.selenium.logging.LogType;
 import org.openqa.selenium.logging.LoggingPreferences;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
+import java.util.stream.Collectors;
 
 import java.util.logging.Level;
 import io.github.bonigarcia.wdm.WebDriverManager;
@@ -82,7 +83,7 @@ public class TestCases {
                 System.out.println("No human verification detected");
             }
         }
-        List<WebElement> results = driver.findElements(By.xpath("//span[contains(@title, 'Question') or contains(@title, 'Answer')]/ancestor::h3/following-sibling::div[ancestor::div[contains(@class, 'summaries')]]")).stream().limit(5).toList();
+        List<WebElement> results = driver.findElements(By.xpath("//span[contains(@title, 'Question') or contains(@title, 'Answer')]/ancestor::h3/following-sibling::div[ancestor::div[contains(@class, 'summaries')]]")).stream().limit(5).collect(Collectors.toList());
         System.out.println("Checking if relevant questions and answers related to \"Python list comprehension\" are displayed...");
         if (results.size() > 0) {
             Boolean relevantResults = false;
