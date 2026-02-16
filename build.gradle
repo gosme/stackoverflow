@@ -1,13 +1,7 @@
 plugins {
     id 'java'
+    id 'application'
 }
-
-
-
-// Apply the java plugin to add support for Java
-apply plugin: 'java'
-apply plugin: 'application'
-
 
 group 'org.example'
 version '1.0-SNAPSHOT'
@@ -37,4 +31,6 @@ dependencies {
 
 //test.dependsOn startScript
 
-mainClassName = 'demo.App'
+application {
+    mainClass = 'demo.App'
+}
